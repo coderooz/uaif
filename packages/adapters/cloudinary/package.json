@@ -32,7 +32,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "scripts": {
@@ -45,7 +46,7 @@
   },
   "dependencies": {
     "cloudinary": "^2.0.0",
-    "@uaif/core": "workspace:*"
+    "@uaif/core": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

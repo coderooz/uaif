@@ -31,7 +31,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "scripts": {
@@ -44,7 +45,7 @@
   },
   "dependencies": {
     "firebase": "^11.0.0",
-    "@uaif/core": "workspace:*"
+    "@uaif/core": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

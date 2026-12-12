@@ -1,0 +1,58 @@
+{
+  "name": "@uaif/adapter-upstash-redis",
+  "version": "0.1.0",
+  "description": "UAIF adapter for Upstash Redis cache",
+  "author": "Coderooz <contact@coderooz.in>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/coderooz/uaif.git",
+    "directory": "packages/adapters/upstash-redis"
+  },
+  "homepage": "https://coderooz.github.io/uaif/",
+  "bugs": {
+    "url": "https://github.com/coderooz/uaif/issues"
+  },
+  "keywords": [
+    "uaif",
+    "adapter",
+    "upstash",
+    "redis",
+    "cache",
+    "serverless",
+    "integration"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.0",
+    "@uaif/core": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

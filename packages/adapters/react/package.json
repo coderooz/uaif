@@ -25,7 +25,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "files": [
@@ -39,7 +40,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@uaif/core": "workspace:*"
+    "@uaif/core": "^0.1.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

@@ -232,7 +232,7 @@ export interface DatabaseContract<TDocument extends DBDocument = DBDocument> ext
 /** File upload input */
 export interface FileUploadInput {
   /** File content (Buffer, Blob, or stream) */
-  content: Buffer | Blob | ReadableStream;
+  content: Uint8Array | Blob | ReadableStream;
   /** File name */
   name: string;
   /** MIME type */
@@ -298,6 +298,68 @@ export interface StorageContract extends Contract<FileUploadInput, FileUploadRes
 }
 
 // ============================================================================
+// Payment Contract
+// ============================================================================
+
+export type {
+  PaymentStatus,
+  PaymentInput,
+  PaymentResult,
+  RefundResult,
+  PaymentWebhookEvent,
+  PaymentContract,
+} from './payments.js';
+
+// ============================================================================
+// Email Contract
+// ============================================================================
+
+export type {
+  EmailAttachment,
+  EmailInput,
+  EmailResult,
+  BulkEmailInput,
+  EmailContract,
+} from './email.js';
+
+// ============================================================================
+// SMS Contract
+// ============================================================================
+
+export type {
+  SmsStatus,
+  SmsInput,
+  SmsResult,
+  SmsRecipientResult,
+  BulkSmsInput,
+  SmsContract,
+} from './sms.js';
+
+// ============================================================================
+// Cache Contract
+// ============================================================================
+
+export type {
+  CacheInput,
+  CacheResult,
+  CacheOptions,
+  CacheContract,
+} from './cache.js';
+
+// ============================================================================
+// Search Contract
+// ============================================================================
+
+export type {
+  SearchInput,
+  SearchHit,
+  SearchResult,
+  IndexDocument,
+  IndexResult,
+  SearchContract,
+} from './search.js';
+
+// ============================================================================
 // Contract Registry
 // ============================================================================
 
@@ -315,5 +377,174 @@ export interface ContractRegistryEntry {
 
 /** Get all registered contracts */
 export function getRegisteredContracts(): ContractRegistryEntry[] {
-  return [];
+  return [
+    {
+      segment: 'auth',
+      contractType: 'AuthContract',
+      metadata: {
+        id: 'auth',
+        version: '0.1.0',
+        segment: 'auth',
+        description: 'Authentication and user session management contract',
+        contexts: ['client-component', 'server-component', 'route-handler', 'middleware'],
+      },
+      contract: {
+        metadata: {
+          id: 'auth',
+          version: '0.1.0',
+          segment: 'auth',
+          description: 'Authentication and user session management contract',
+          contexts: ['client-component', 'server-component', 'route-handler', 'middleware'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'database',
+      contractType: 'DatabaseContract',
+      metadata: {
+        id: 'database',
+        version: '0.1.0',
+        segment: 'database',
+        description: 'Database query and document manipulation contract',
+        contexts: ['server-component', 'route-handler', 'server-action'],
+      },
+      contract: {
+        metadata: {
+          id: 'database',
+          version: '0.1.0',
+          segment: 'database',
+          description: 'Database query and document manipulation contract',
+          contexts: ['server-component', 'route-handler', 'server-action'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'storage',
+      contractType: 'StorageContract',
+      metadata: {
+        id: 'storage',
+        version: '0.1.0',
+        segment: 'storage',
+        description: 'File and blob storage contract',
+        contexts: ['client-component', 'server-component', 'route-handler'],
+      },
+      contract: {
+        metadata: {
+          id: 'storage',
+          version: '0.1.0',
+          segment: 'storage',
+          description: 'File and blob storage contract',
+          contexts: ['client-component', 'server-component', 'route-handler'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'payments',
+      contractType: 'PaymentContract',
+      metadata: {
+        id: 'payments',
+        version: '0.1.0',
+        segment: 'payments',
+        description: 'Payment orders, captures, refunds, and webhooks contract',
+        contexts: ['server-component', 'route-handler', 'server-action'],
+      },
+      contract: {
+        metadata: {
+          id: 'payments',
+          version: '0.1.0',
+          segment: 'payments',
+          description: 'Payment orders, captures, refunds, and webhooks contract',
+          contexts: ['server-component', 'route-handler', 'server-action'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'email',
+      contractType: 'EmailContract',
+      metadata: {
+        id: 'email',
+        version: '0.1.0',
+        segment: 'email',
+        description: 'Transactional and bulk email delivery contract',
+        contexts: ['server-component', 'route-handler', 'server-action'],
+      },
+      contract: {
+        metadata: {
+          id: 'email',
+          version: '0.1.0',
+          segment: 'email',
+          description: 'Transactional and bulk email delivery contract',
+          contexts: ['server-component', 'route-handler', 'server-action'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'sms',
+      contractType: 'SmsContract',
+      metadata: {
+        id: 'sms',
+        version: '0.1.0',
+        segment: 'sms',
+        description: 'SMS and OTP messaging contract',
+        contexts: ['server-component', 'route-handler', 'server-action'],
+      },
+      contract: {
+        metadata: {
+          id: 'sms',
+          version: '0.1.0',
+          segment: 'sms',
+          description: 'SMS and OTP messaging contract',
+          contexts: ['server-component', 'route-handler', 'server-action'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'cache',
+      contractType: 'CacheContract',
+      metadata: {
+        id: 'cache',
+        version: '0.1.0',
+        segment: 'cache',
+        description: 'Key-value cache and distributed caching contract',
+        contexts: ['server-component', 'route-handler', 'server-action'],
+      },
+      contract: {
+        metadata: {
+          id: 'cache',
+          version: '0.1.0',
+          segment: 'cache',
+          description: 'Key-value cache and distributed caching contract',
+          contexts: ['server-component', 'route-handler', 'server-action'],
+        },
+        portable: true,
+      },
+    },
+    {
+      segment: 'search',
+      contractType: 'SearchContract',
+      metadata: {
+        id: 'search',
+        version: '0.1.0',
+        segment: 'search',
+        description: 'Full-text indexing and faceted search contract',
+        contexts: ['server-component', 'route-handler', 'server-action'],
+      },
+      contract: {
+        metadata: {
+          id: 'search',
+          version: '0.1.0',
+          segment: 'search',
+          description: 'Full-text indexing and faceted search contract',
+          contexts: ['server-component', 'route-handler', 'server-action'],
+        },
+        portable: true,
+      },
+    },
+  ];
 }

@@ -16,9 +16,16 @@
 
 import { Command } from 'commander';
 import { CLIError } from '@uaif/core';
-import { registerDetectCommand } from './commands/detect.js';
-import { registerListCommand } from './commands/list.js';
-import { registerValidateCommand } from './commands/validate.js';
+import {
+  registerDetectCommand,
+  registerListCommand,
+  registerValidateCommand,
+  registerAddCommand,
+  registerRemoveCommand,
+  registerInfoCommand,
+  registerDoctorCommand,
+  registerAdaptersCommand,
+} from './commands/index.js';
 
 const VERSION = '0.1.0';
 
@@ -35,6 +42,11 @@ export const program = new Command()
 registerDetectCommand(program);
 registerListCommand(program);
 registerValidateCommand(program);
+registerAddCommand(program);
+registerRemoveCommand(program);
+registerInfoCommand(program);
+registerDoctorCommand(program);
+registerAdaptersCommand(program);
 
 // Global error handler
 function handleError(error: unknown): never {

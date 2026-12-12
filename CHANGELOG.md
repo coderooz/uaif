@@ -7,7 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Added
+
+- **Phase 6: Unified CLI Orchestration (`@uaif/cli`)**
+  - `uaif add <adapter>`: Resolves providers, checks framework compatibility, updates `uaif-manifest.json`, injects adapter dependencies into `package.json`, and outputs environment setup guidance.
+  - `uaif remove <adapter>`: Safely uninstalls and cleans integrations from manifest and dependencies.
+  - `uaif info <adapter>`: Displays structured metadata, capabilities, supported targets, and config requirements.
+  - `uaif doctor`: Runs automated environment diagnostics across Node.js versions, lockfiles, framework detection, manifest schema validation, installed `@uaif/*` versions, and `.env` completeness.
+- **Phase 5: Packaging Remediation & External Consumer Certification**
+  - Fixed npm packaging blocker by eliminating `workspace:*` in published dependency manifests in favor of semver `^0.1.0`.
+  - Added universal exports to `@uaif/adapter-react` (`AuthProvider`, `DatabaseProvider`, `StorageProvider`, `PaymentProvider`, `useAuth`, `useDatabase`, `useStorage`, `usePayment`).
+  - Added universal session helpers to `@uaif/adapter-next` (`getServerSession`, `getCurrentUser`).
+  - Verified pure-client portability in `@uaif/core` by replacing raw Node `Buffer` with isomorphic `Uint8Array`.
+  - Certified 4 isolated external consumer fixtures (`consumer-node`, `consumer-react`, `consumer-next`, `consumer-expo`) with 0 errors.
+
+### Added (Previous)
+
+- **Phase 2: Multi-category expansion**
+  - Payments contracts (`packages/core/src/contracts/payments.ts`)
+  - Email contract (`packages/core/src/contracts/email.ts`)
+  - SMS contract (`packages/core/src/contracts/sms.ts`)
+  - Cache contract (`packages/core/src/contracts/cache.ts`)
+  - Search contract (`packages/core/src/contracts/search.ts`)
+  - RazorPay adapter (`@uaif/adapter-razorpay`) — orders, payments, refunds
+  - PhonePe adapter (`@uaif/adapter-phonepe`) — standard/P2P/eNACH/SGB payments (experimental)
+  - Stripe adapter (`@uaif/adapter-stripe`) — checkout, payments, refunds
+  - Resend adapter (`@uaif/adapter-resend`) — email delivery
+  - Twilio adapter (`@uaif/adapter-twilio`) — SMS delivery
+  - Upstash Redis adapter (`@uaif/adapter-upstash-redis`) — cache operations
+  - Algolia adapter (`@uaif/adapter-algolia`) — search, indexing, deletion
+  - Meilisearch adapter (`@uaif/adapter-meilisearch`) — search, indexing, deletion
+  - Provider definitions: RazorPay, PhonePe, Stripe, Resend, Twilio, Upstash Redis, Algolia, Meilisearch
+  - Compatibility matrix entries for all new providers
+  - `sms` added as independent integration segment
 
 ## [0.1.0] - 2026-09-11
 

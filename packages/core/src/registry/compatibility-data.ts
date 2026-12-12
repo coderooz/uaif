@@ -74,6 +74,43 @@ export const compatibilityMatrix: CompatibilityMatrixEntry[] = [
   // ── S3 (storage — registry-only, no adapter) ────────────────────────
   { provider: 's3', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
   { provider: 's3', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── Razorpay (payments) ────────────────────────────────────────────
+  { provider: 'razorpay', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'razorpay', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+  { provider: 'razorpay', target: 'react', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── PhonePe (payments) ─────────────────────────────────────────────
+  { provider: 'phonepe', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'phonepe', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── Stripe (payments) ──────────────────────────────────────────────
+  { provider: 'stripe', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'stripe', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+  { provider: 'stripe', target: 'react', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── Resend (email) ────────────────────────────────────────────────
+  { provider: 'resend', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'resend', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── Twilio (sms) ──────────────────────────────────────────────────
+  { provider: 'twilio', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'twilio', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── Upstash Redis (cache) ──────────────────────────────────────────
+  { provider: 'upstash-redis', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'upstash-redis', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+  { provider: 'upstash-redis', target: 'edge', status: 'SUPPORTED', versions: ['>=1.0.0'] },
+
+  // ── Algolia (search) ──────────────────────────────────────────────
+  { provider: 'algolia', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'algolia', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+  { provider: 'algolia', target: 'react', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+
+  // ── Meilisearch (search) ──────────────────────────────────────────
+  { provider: 'meilisearch', target: 'nextjs', status: 'SUPPORTED', versions: ['>=13.0.0'] },
+  { provider: 'meilisearch', target: 'node', status: 'SUPPORTED', versions: ['>=18.0.0'] },
+  { provider: 'meilisearch', target: 'react', status: 'SUPPORTED', versions: ['>=18.0.0'] },
 ];
 
 /**

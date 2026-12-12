@@ -12,7 +12,7 @@ export function registerListCommand(program: Command): void {
   program
     .command('list')
     .description('List available providers and integrations')
-    .option('-s, --segment <segment>', 'Filter by integration segment (auth, database, storage)')
+    .option('-s, --segment <segment>', 'Filter by integration segment (auth, database, storage, payments, email, sms, cache, search)')
     .action((options) => {
       const segment = options.segment as string | undefined;
       const providers = segment ? getBuiltinProvidersBySegment(segment) : builtinProviders;

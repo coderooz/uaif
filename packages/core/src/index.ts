@@ -61,8 +61,41 @@ export type {
   FileUploadResult,
   FileMetadata,
   StorageContract,
+  // Payments
+  PaymentStatus,
+  PaymentInput,
+  PaymentResult,
+  RefundResult,
+  PaymentWebhookEvent,
+  PaymentContract,
+  // Email
+  EmailAttachment,
+  EmailInput,
+  EmailResult,
+  BulkEmailInput,
+  EmailContract,
+  // SMS
+  SmsStatus,
+  SmsInput,
+  SmsResult,
+  SmsRecipientResult,
+  BulkSmsInput,
+  SmsContract,
+  // Cache
+  CacheInput,
+  CacheResult,
+  CacheOptions,
+  CacheContract,
+  // Search
+  SearchInput,
+  SearchHit,
+  SearchResult,
+  IndexDocument,
+  IndexResult,
+  SearchContract,
   ContractRegistryEntry,
 } from './contracts/index.js';
+export { getRegisteredContracts } from './contracts/index.js';
 
 // Errors
 export {
@@ -114,6 +147,14 @@ export {
   postgresqlProvider,
   cloudinaryProvider,
   s3Provider,
+  razorpayProvider,
+  phonepeProvider,
+  stripeProvider,
+  resendProvider,
+  twilioProvider,
+  upstashRedisProvider,
+  algoliaProvider,
+  meilisearchProvider,
 } from './registry/providers/index.js';
 
 // Registry — Compatibility matrix (SSOT)
@@ -140,3 +181,6 @@ export { detectProjectProfile } from './detection/index.js';
 // Resolver
 export { resolveProvider, findBestProvider as findBestResolverProvider } from './resolver/index.js';
 export type { ResolverOptions, ResolutionResult } from './resolver/index.js';
+
+// Adapter Lifecycle Registry & Upstream Compatibility
+export * from './registry/adapters/index.js';

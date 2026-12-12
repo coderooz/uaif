@@ -1,0 +1,66 @@
+{
+  "packageName": "@uaif/adapter-algolia",
+  "providerId": "algolia",
+  "providerName": "Algolia",
+  "segment": "search",
+  "adapterVersion": "0.2.0",
+  "contract": "search",
+  "contractVersion": "^0.2.0",
+  "adapterApiVersion": "1",
+  "upstream": {
+    "provider": "algolia",
+    "package": "algoliasearch",
+    "supportedVersions": {
+      "minimum": "4.20.0",
+      "maximumTested": "5.18.0",
+      "recommended": "5.18.0",
+      "incompatibleVersions": ["<4.20.0"]
+    },
+    "repository": "https://github.com/algolia/algoliasearch-client-javascript",
+    "documentation": "https://www.algolia.com/doc/api-client/getting-started/what-is-the-api-client/javascript/",
+    "changelog": "https://github.com/algolia/algoliasearch-client-javascript/releases",
+    "releaseFeed": "https://registry.npmjs.org/algoliasearch"
+  },
+  "runtime": {
+    "node": ">=18.0.0",
+    "browser": true,
+    "reactNative": true,
+    "edge": true
+  },
+  "frameworks": {
+    "nextjs": ">=13.0.0",
+    "react": ">=18.0.0",
+    "expo": ">=48.0.0",
+    "remix": ">=2.0.0"
+  },
+  "capabilities": [
+    "search-queries",
+    "index-document",
+    "batch-index",
+    "delete-document",
+    "clear-index",
+    "faceting",
+    "highlighting"
+  ],
+  "environment": {
+    "requiredVars": [
+      "ALGOLIA_APP_ID",
+      "ALGOLIA_API_KEY",
+      "ALGOLIA_INDEX_NAME"
+    ],
+    "optionalVars": [
+      "ALGOLIA_SEARCH_KEY"
+    ],
+    "descriptions": {
+      "ALGOLIA_APP_ID": "Algolia application ID",
+      "ALGOLIA_API_KEY": "Admin or write API key for indexing",
+      "ALGOLIA_INDEX_NAME": "Target index name",
+      "ALGOLIA_SEARCH_KEY": "Search-only API key safe for client-side use"
+    }
+  },
+  "deprecatedApis": [],
+  "knownIncompatibilities": [],
+  "lastVerifiedDate": "2026-11-10T12:00:00.000Z",
+  "verificationStatus": "VERIFIED",
+  "notes": "Verified for search and indexing in Node, Browser, and React Native"
+}

@@ -50,6 +50,7 @@ export type IntegrationSegment =
   | 'storage'
   | 'media'
   | 'email'
+  | 'sms'
   | 'notifications'
   | 'payments'
   | 'analytics'

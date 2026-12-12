@@ -51,3 +51,9 @@ coverage/
 
 # Generated
 *.generated.*
+
+# Workspace (allow PRI and LFI reference systems)
+.workspace/*
+!.workspace/PRI/
+!.workspace/LFI/
+!.workspace/reports/

@@ -62,7 +62,10 @@ export function resolveCompatibility(
   const target = resolveTarget(profile);
 
   // Find compatibility entry for this target
-  const compatibilityEntry = provider.compatibility.find((c) => c.target === target);
+  let compatibilityEntry = provider.compatibility.find((c) => c.target === target);
+  if (!compatibilityEntry && (target === 'node' || target === 'nodejs')) {
+    compatibilityEntry = provider.compatibility.find((c) => c.target === 'node' || c.target === 'nodejs');
+  }
 
   if (!compatibilityEntry) {
     return {
@@ -133,6 +136,8 @@ function resolveTarget(profile: ProjectProfile): string {
       return 'vite';
     case 'remix':
       return 'remix';
+    case 'node':
+      return 'nodejs';
     default:
       return 'unknown';
   }

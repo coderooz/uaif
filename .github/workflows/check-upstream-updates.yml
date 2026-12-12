@@ -1,0 +1,76 @@
+name: Upstream Adapter Updates Detection
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Every Monday at 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: 'Specific provider ID to check (leave empty for all)'
+        required: false
+        default: ''
+  pull_request:
+    paths:
+      - 'packages/core/src/registry/adapters/**'
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  check-upstream:
+    name: Detect Upstream Releases & Audit Compatibility
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.15.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build UAIF Core & CLI
+        run: |
+          pnpm --filter @uaif/core build
+          pnpm --filter @uaif/cli build
+
+      - name: Run Upstream Update Detection
+        id: detection
+        run: |
+          node -e "
+            const { auditAllUpstreamAdapters } = require('./packages/core/dist/index.js');
+            const fs = require('fs');
+            async function main() {
+              const report = await auditAllUpstreamAdapters();
+              console.log(JSON.stringify(report, null, 2));
+              fs.writeFileSync('upstream-update-report.json', JSON.stringify(report, null, 2));
+              if (report.outdatedCount > 0) {
+                console.log('Detected ' + report.outdatedCount + ' outdated adapter(s).');
+              } else {
+                console.log('All adapters are up to date with maximum tested upstream versions.');
+              }
+            }
+            main().catch(err => { console.error(err); process.exit(1); });
+          "
+
+      - name: Run Adapter Regression & Compatibility Tests
+        run: pnpm test
+
+      - name: Upload Update Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-update-report
+          path: upstream-update-report.json
+          retention-days: 30

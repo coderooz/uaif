@@ -18,6 +18,7 @@ import type {
   CompatibilityStatus,
   ProviderState,
 } from '../types/index.js';
+import { getBuiltinProviderById } from './providers/index.js';
 
 // ============================================================================
 // Registry Storage
@@ -62,7 +63,10 @@ export function getProvider(
   segment: IntegrationSegment,
   providerId: string,
 ): ProviderDefinition | undefined {
-  return providerRegistry.get(`${segment}:${providerId}`);
+  const fromRegistry = providerRegistry.get(`${segment}:${providerId}`);
+  if (fromRegistry) return fromRegistry;
+  const builtin = getBuiltinProviderById(providerId);
+  return builtin && builtin.segment === segment ? builtin : undefined;
 }
 
 /**

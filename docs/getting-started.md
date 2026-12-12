@@ -9,8 +9,8 @@ Install, configure, and use UAIF in under 5 minutes.
 
 ## Prerequisites
 
-- **Node.js** >= 20.0.0
-- **pnpm** >= 9.0.0 (recommended) or npm/yarn
+- **Node.js** >= 18.0.0 (>= 20.0.0 recommended)
+- **pnpm** >= 9.0.0 (recommended), npm, or yarn
 
 ## Installation
 
@@ -18,11 +18,11 @@ Install, configure, and use UAIF in under 5 minutes.
 # Install core
 npm install @uaif/core
 
-# Install an adapter (example: Clerk auth)
-npm install @uaif/adapter-clerk
+# Or install specific adapters
+npm install @uaif/adapter-clerk @uaif/adapter-react
 
-# Or install via the CLI
-npm install @uaif/cli
+# Or manage integrations directly using the CLI
+npx @uaif/cli detect
 ```
 
 ## Quick Start
@@ -33,15 +33,19 @@ npm install @uaif/cli
 npx uaif detect
 ```
 
-Output shows your project type, runtime, and package manager:
+Output shows your project framework, runtime, language, package manager, and platform capabilities:
 
 ```
-Project Type: nextjs
-Runtime: node v20.0.0
-Language: typescript
-Package Manager: pnpm
-Platform: web
-React: 18.2.0
+Project Detection Results
+────────────────────────────────────────
+Type:         nextjs
+Framework:    14.2.0
+Runtime:      node 20.10.0
+Language:     typescript 5.4.0
+Package Mgr:  pnpm 9.15.0
+React:        18.3.1
+Platforms:    web=true, native=false, desktop=false
+Targets:      nextjs, react, web
 ```
 
 ### 2. List Registered Providers
@@ -50,56 +54,53 @@ React: 18.2.0
 npx uaif list
 ```
 
-Shows all providers available in the UAIF registry:
+Shows all providers available in the UAIF registry across auth, database, storage, payments, email, sms, cache, and search.
 
-```
-auth:
-  clerk          v3.0.0    SUPPORTED
-  firebase-auth  v10.0.0   SUPPORTED
+### 3. Add an Integration
 
-database:
-  mongodb        v6.0.0    SUPPORTED
+Add your preferred provider using `uaif add`:
 
-storage:
-  cloudinary     v2.0.0    SUPPORTED
+```bash
+npx uaif add stripe
 ```
 
-### 3. Create an Integration Manifest
-
-Create `uaif.json` in your project root:
+The CLI checks compatibility with your project environment, registers the integration in `uaif-manifest.json`, and injects `@uaif/adapter-stripe` into `package.json`.
 
 ```json
 {
-  "name": "my-project",
-  "version": "1.0.0",
+  "version": 1,
+  "uaifVersion": "0.1.0",
   "integrations": {
-    "auth": {
-      "provider": "clerk",
-      "config": {
-        "publishableKey": "pk_..."
-      }
-    },
-    "database": {
-      "provider": "mongodb"
-    },
-    "storage": {
-      "provider": "cloudinary"
+    "payments": {
+      "provider": "stripe",
+      "config": {},
+      "capabilities": [
+        "create-payment-intent",
+        "confirm-payment",
+        "refund-payment",
+        "webhook-verification",
+        "customer-management"
+      ]
     }
+  },
+  "metadata": {
+    "createdAt": "2026-11-10T09:00:00.000Z",
+    "modifiedAt": "2026-11-10T09:00:00.000Z"
   }
 }
 ```
 
-### 4. Validate Your Setup
+### 4. Run Diagnostics
 
 ```bash
-npx uaif validate
+npx uaif doctor
 ```
 
-Checks that your configured providers are compatible with your project environment.
+Validates that all configured integrations have their required environment variables set and that all installed dependencies are consistent.
 
 ## What's Next?
 
-- [Core Concepts](/concepts.md) — Understand the architecture
-- [CLI Reference](/cli/) — All available commands
+- [Core Concepts](/CONCEPTS.md) — Understand the architecture
+- [CLI Reference](/cli/commands.md) — All available commands
 - [Providers](/providers/) — Available provider integrations
 - [API Reference](/api/) — Complete type signatures
